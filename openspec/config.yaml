@@ -1,0 +1,18 @@
+schema: spec-driven
+githubCopilot:
+  cloudAgent: false
+skillsScope: project
+
+context: |
+  atermynal: a fork of termynal.js that animates coding/chat-agent sessions
+  (prompts, thinking, tool calls, responses) as a generic agent TUI in the browser.
+  Zero runtime dependencies and no build step: plain browser JS and one CSS file.
+  Animations are built by hand (data attributes or lineData objects) or loaded from
+  transcripts via per-format adapters (claude-code JSONL, openai messages).
+  Transcript content is untrusted: render as text, never innerHTML; offer a redact hook.
+  Examples and test fixtures use synthetic data only, never real sessions.
+  Tests run with `node --test`; happy-dom is the only (dev) dependency, for DOM tests.
+
+rules:
+  tasks:
+    - "Per scenario, a test task before its implementation task"
