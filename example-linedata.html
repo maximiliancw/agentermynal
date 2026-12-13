@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>atermynal.js lineData example</title>
+        <meta charset="utf-8">
+        <!-- include the atermynal stylesheet -->
+        <link rel="stylesheet" href="atermynal.css">
+        <!-- some custom styles for the page -->
+        <style>
+            body {
+                padding: 40px 0; margin: 0;
+                background: #14171b;
+                min-height: 100vh;
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- an empty container, filled from lineData -->
+        <div id="session" data-ty-title="my-agent"></div>
+
+        <!-- include atermynal.js and pass the session as data -->
+        <script src="atermynal.js"></script>
+        <script>
+            new Atermynal('#session', {
+                lineData: [
+                    { type: 'prompt', value: 'the date parser test is failing, can you fix it?' },
+                    { type: 'thinking', value: 'The failure mentions a time zone. Run the test first.' },
+                    { type: 'tool', name: 'Bash', value: 'npm test -- date', status: 'error',
+                      result: '✗ parses date-only strings\n  expected 2026-01-01, got 2025-12-31' },
+                    { type: 'tool', name: 'Read', value: 'src/date.js', result: 'Read 42 lines' },
+                    { type: 'thinking' },
+                    { type: 'tool', name: 'Edit', value: 'src/date.js', result: 'Parse date-only strings as UTC' },
+                    { type: 'input', value: 'npm test' },
+                    { type: 'progress' },
+                    { value: '12 passed' },
+                    { type: 'response', value: 'Fixed. Date-only strings are now parsed as UTC, so the test '
+                        + "no longer depends on the machine's time zone.\n\nAll 12 tests pass." },
+                ],
+            });
+        </script>
+    </body>
+</html>

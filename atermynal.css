@@ -1,0 +1,136 @@
+/**
+ * atermynal.css
+ * Based on termynal.js by Ines Montani.
+ *
+ * Theme a widget by overriding the --atermynal-* properties on its container.
+ *
+ * @license MIT
+ */
+
+[data-atermynal] {
+    --atermynal-bg: #1f2329;
+    --atermynal-fg: #e6e6e6;
+    --atermynal-dim: #8b929c;
+    --atermynal-accent: #d78a5f;
+    --atermynal-ok: #6cc070;
+    --atermynal-error: #e5636f;
+    --atermynal-font: 'Fira Mono', Consolas, Menlo, Monaco, 'Courier New', Courier, monospace;
+
+    width: 750px;
+    max-width: 100%;
+    background: var(--atermynal-bg);
+    color: var(--atermynal-fg);
+    font-size: 16px;
+    font-family: var(--atermynal-font);
+    border-radius: 6px;
+    padding: 60px 36px 30px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Window buttons, drawn in one pseudo element. */
+[data-atermynal]::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #d9515d;
+    box-shadow: 22px 0 0 #f4c025, 44px 0 0 #3ec930;
+}
+
+[data-atermynal]::after {
+    content: attr(data-ty-title);
+    position: absolute;
+    color: var(--atermynal-dim);
+    top: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+[data-ty] {
+    display: block;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+[data-ty]::before {
+    /* Set up defaults and ensure empty lines are displayed. */
+    content: '';
+    display: inline-block;
+    vertical-align: top;
+}
+
+[data-ty="input"]::before,
+[data-ty-prompt]::before {
+    margin-right: 0.75em;
+    color: var(--atermynal-dim);
+}
+
+[data-ty="input"]::before {
+    content: '$';
+}
+
+[data-ty][data-ty-prompt]::before {
+    content: attr(data-ty-prompt);
+}
+
+/* Agent lines */
+
+[data-ty="prompt"] {
+    margin-bottom: 0.5em;
+}
+
+[data-ty="prompt"]::before {
+    color: var(--atermynal-accent);
+}
+
+[data-ty="thinking"] {
+    color: var(--atermynal-dim);
+    font-style: italic;
+}
+
+[data-ty="response"] {
+    margin-top: 0.5em;
+}
+
+.aty-marker {
+    display: inline-block;
+    width: 1em;
+    margin-right: 0.75em;
+    color: var(--atermynal-accent);
+    font-style: normal;
+}
+
+.aty-ok {
+    color: var(--atermynal-ok);
+}
+
+.aty-error {
+    color: var(--atermynal-error);
+}
+
+/* Indented to line up with the label, past the 1em marker and its margin. */
+.aty-result {
+    display: block;
+    padding-left: 1.75em;
+    color: var(--atermynal-dim);
+}
+
+/* Cursor, on lines only: a container's own data-ty-cursor sets the default and
+   must not replace its title. The empty alt text keeps it out of the accessible text. */
+[data-ty][data-ty-cursor]::after {
+    content: attr(data-ty-cursor) / "";
+    font-family: monospace;
+    margin-left: 0.5em;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}

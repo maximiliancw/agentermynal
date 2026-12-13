@@ -1,0 +1,13 @@
+{
+  "name": "atermynal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animated agent TUI sessions in the browser, forked from termynal.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
+  }
+}

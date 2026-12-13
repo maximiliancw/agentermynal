@@ -1,45 +1,55 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <title>termynal.js example</title>
+        <title>atermynal.js example</title>
         <meta charset="utf-8">
-        <!-- include the termynal stylesheet -->
-        <link rel="stylesheet" href="termynal.css">
+        <!-- include the atermynal stylesheet -->
+        <link rel="stylesheet" href="atermynal.css">
         <!-- some custom styles for the page -->
-        <link href="https://fonts.googleapis.com/css?family=Fira+Mono">
         <style>
             body {
-                padding: 0; margin: 0;
-                background: #1a1e24;
-                width: 100%;
+                padding: 40px 0; margin: 0;
+                background: #14171b;
                 min-height: 100vh;
-                display: -webkit-box; display: -ms-flexbox; display: flex;
-                -webkit-box-align: center; -ms-flex-align: center; align-items: center;
-                -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
                 -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            }
+            /* A second widget with its own theme. */
+            #themed {
+                --atermynal-bg: #2b2140;
             }
         </style>
     </head>
     <body>
-        <!-- the termynal container -->
-        <div id="termynal" data-termynal>
-            <span data-ty="input">pip install spacy</span>
+        <!-- an agent session, authored as HTML -->
+        <div id="session" data-atermynal data-ty-title="my-agent">
+            <span data-ty="prompt">the date parser test is failing, can you fix it?</span>
+            <span data-ty="thinking">The failure mentions a time zone. Run the test first.</span>
+            <span data-ty="tool" data-ty-name="Bash" data-ty-status="error"
+                data-ty-result="✗ parses date-only strings&#10;  expected 2026-01-01, got 2025-12-31">npm test -- date</span>
+            <span data-ty="tool" data-ty-name="Read" data-ty-result="Read 42 lines">src/date.js</span>
+            <span data-ty="thinking"></span>
+            <span data-ty="tool" data-ty-name="Edit" data-ty-result="Parse date-only strings as UTC">src/date.js</span>
+            <span data-ty="input">npm test</span>
             <span data-ty="progress"></span>
-            <span data-ty>Successfully installed spacy</span>
-            <span data-ty></span>
-            <span data-ty="input">python -m spacy download en</span>
-            <span data-ty="progress"></span>
-            <span data-ty>Installed model 'en'</span>
-            <span data-ty></span>
-            <span data-ty="input">python</span>
-            <span data-ty="input" data-ty-prompt=">>>">import spacy</span>
-            <span data-ty="input" data-ty-prompt=">>>">nlp = spacy.load('en')</span>
-            <span data-ty="input" data-ty-prompt=">>>">doc = nlp(u'Hello world')</span>
-            <span data-ty="input" data-ty-prompt=">>>">print([(w.text, w.pos_) for w in doc])</span>
-            <span data-ty>[('Hello', 'INTJ'), ('world', 'NOUN')]</span>
+            <span data-ty>12 passed</span>
+            <span data-ty="response">Fixed. Date-only strings are now parsed as UTC, so the test no longer depends on the machine's time zone.
+
+All 12 tests pass.</span>
         </div>
 
-        <!-- include and initialise termynal.js -->
-        <script src="termynal.js" data-termynal-container="#termynal"></script>
+        <!-- the same widget with a custom background and no title -->
+        <div id="themed" data-atermynal>
+            <span data-ty="prompt" data-ty-prompt="you:">what changed?</span>
+            <span data-ty="tool" data-ty-name="Bash" data-ty-result="src/date.js | 2 +-">git diff --stat</span>
+            <span data-ty="response">One line in src/date.js: date-only strings are parsed as UTC.</span>
+        </div>
+
+        <!-- include and initialise atermynal.js -->
+        <script src="atermynal.js" data-atermynal-container="#session|#themed"></script>
     </body>
 </html>
