@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <title>atermynal.js lineData example</title>
+        <title>agentermynal.js lineData example</title>
         <meta charset="utf-8">
-        <!-- include the atermynal stylesheet -->
-        <link rel="stylesheet" href="atermynal.css">
+        <!-- include the agentermynal stylesheet -->
+        <link rel="stylesheet" href="agentermynal.css">
         <!-- some custom styles for the page -->
         <style>
             body {
@@ -19,13 +19,13 @@
         </style>
     </head>
     <body>
-        <!-- an empty container, filled from lineData -->
-        <div id="session" data-ty-title="my-agent"></div>
+        <!-- an empty session element, filled from lineData -->
+        <div id="session" data-aty-title="my-agent"></div>
 
-        <!-- include atermynal.js and pass the session as data -->
-        <script src="atermynal.js"></script>
+        <!-- include agentermynal.js and pass the session as data -->
+        <script src="agentermynal.js"></script>
         <script>
-            new Atermynal('#session', {
+            new Agentermynal('#session', {
                 lineData: [
                     { type: 'prompt', value: 'the date parser test is failing, can you fix it?' },
                     { type: 'thinking', value: 'The failure mentions a time zone. Run the test first.' },

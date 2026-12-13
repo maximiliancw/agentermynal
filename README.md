@@ -1,28 +1,26 @@
-# atermynal.js: animated agent sessions in the browser
+# agentermynal.js: animated agent sessions in the browser
 
 Animated coding and chat agent sessions for the web. One JavaScript file, one CSS file, no dependencies.
-
-Originally based on [termynal.js](https://github.com/ines/termynal) by Ines Montani.
 
 ## Quick start
 
 ```sh
-npm install atermynal
+npm install agentermynal
 ```
 
 ```html
-<link rel="stylesheet" href="atermynal.css">
+<link rel="stylesheet" href="agentermynal.css">
 
-<div id="session" data-ty-title="my-agent">
-    <span data-ty="prompt">fix the failing test</span>
-    <span data-ty="tool" data-ty-name="Bash" data-ty-result="3 passed">npm test</span>
-    <span data-ty="response">All tests pass.</span>
+<div id="session" data-aty-title="my-agent">
+    <span data-aty="prompt">fix the failing test</span>
+    <span data-aty="tool" data-aty-name="Bash" data-aty-result="3 passed">npm test</span>
+    <span data-aty="response">All tests pass.</span>
 </div>
 
-<script src="atermynal.js" data-atermynal-container="#session"></script>
+<script src="agentermynal.js" data-aty-sessions="#session"></script>
 ```
 
-Full documentation, line types, settings, theming and a live demo: <https://maximiliancw.github.io/atermynal/>
+Full documentation, line types, settings, theming and a live demo: <https://maximiliancw.github.io/agentermynal/>
 
 ## Development
 

@@ -1,23 +1,23 @@
 {
-  "name": "atermynal",
+  "name": "agentermynal",
   "version": "0.2.0",
   "description": "Animated agent TUI sessions in the browser, originally based on termynal.js",
   "license": "MIT",
-  "main": "atermynal.js",
-  "style": "atermynal.css",
+  "main": "agentermynal.js",
+  "style": "agentermynal.css",
   "files": [
-    "atermynal.js",
-    "atermynal.css",
+    "agentermynal.js",
+    "agentermynal.css",
     "CHANGELOG.md"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maximiliancw/atermynal.git"
+    "url": "git+https://github.com/maximiliancw/agentermynal.git"
   },
   "bugs": {
-    "url": "https://github.com/maximiliancw/atermynal/issues"
+    "url": "https://github.com/maximiliancw/agentermynal/issues"
   },
-  "homepage": "https://maximiliancw.github.io/atermynal/",
+  "homepage": "https://maximiliancw.github.io/agentermynal/",
   "keywords": [
     "terminal",
     "tui",

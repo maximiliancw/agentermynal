@@ -4,7 +4,7 @@ githubCopilot:
 skillsScope: project
 
 context: |
-  atermynal: a fork of termynal.js that animates coding/chat-agent sessions
+  agentermynal: a fork of termynal.js that animates coding/chat-agent sessions
   (prompts, thinking, tool calls, responses) as a generic agent TUI in the browser.
   Zero runtime dependencies and no build step: plain browser JS and one CSS file.
   Animations are built by hand (data attributes or lineData objects) or loaded from

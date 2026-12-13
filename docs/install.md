@@ -3,18 +3,18 @@
 ## npm
 
 ```sh
-npm install atermynal
+npm install agentermynal
 ```
 
-The package ships `atermynal.js` and `atermynal.css`. Copy them into your site or load them from `node_modules/atermynal/`.
+The package ships `agentermynal.js` and `agentermynal.css`. Copy them into your site or load them from `node_modules/agentermynal/`.
 
 ## Direct download or CDN
 
-Download `atermynal.js` and `atermynal.css` from the [repository](https://github.com/maximiliancw/atermynal), or load the npm package from a CDN:
+Download `agentermynal.js` and `agentermynal.css` from the [repository](https://github.com/maximiliancw/agentermynal), or load the npm package from a CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atermynal/atermynal.css">
-<script src="https://cdn.jsdelivr.net/npm/atermynal/atermynal.js" data-atermynal-container="#session"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/agentermynal/agentermynal.css">
+<script src="https://cdn.jsdelivr.net/npm/agentermynal/agentermynal.js" data-aty-sessions="#session"></script>
 ```
 
-unpkg works too: `https://unpkg.com/atermynal/atermynal.js`. Pin a version in production, for example `atermynal@<version>`.
+unpkg works too: `https://unpkg.com/agentermynal/agentermynal.js`. Pin a version in production, for example `agentermynal@<version>`.

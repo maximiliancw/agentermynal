@@ -2,19 +2,19 @@
 
 ## Purpose
 
-Defines how atermynal reaches users as an installable npm package: what the package contains, how versions and releases are produced, and the attribution it carries.
+Defines how agentermynal reaches users as an installable npm package: what the package contains, how versions and releases are produced, and the attribution it carries.
 
 ## Requirements
 
 ### Requirement: Package contents
-The published `atermynal` npm package SHALL contain only `atermynal.js`, `atermynal.css`, `LICENSE`, `README.md`, `CHANGELOG.md` and `package.json`. It SHALL declare no runtime dependencies and need no build step.
+The published `agentermynal` npm package SHALL contain only `agentermynal.js`, `agentermynal.css`, `LICENSE`, `README.md`, `CHANGELOG.md` and `package.json`. It SHALL declare no runtime dependencies and need no build step.
 
 #### Scenario: Packed tarball lists only shipped files
 - **WHEN** the package is packed for publishing
 - **THEN** the tarball holds exactly the listed files, and no tests, examples, docs, OpenSpec files or agent configuration
 
 #### Scenario: No runtime dependencies
-- **WHEN** a consumer installs `atermynal`
+- **WHEN** a consumer installs `agentermynal`
 - **THEN** npm installs no further packages
 
 ### Requirement: Versions follow Conventional Commits
@@ -51,10 +51,10 @@ Each GitHub release SHALL publish the same version to npm with a provenance atte
 
 #### Scenario: Release published to npm
 - **WHEN** release `vX.Y.Z` is created
-- **THEN** `npm view atermynal@X.Y.Z` resolves and the version carries a provenance attestation
+- **THEN** `npm view agentermynal@X.Y.Z` resolves and the version carries a provenance attestation
 
 ### Requirement: Upstream attribution is preserved
-`LICENSE` SHALL keep the original copyright notice of Ines Montani alongside the current maintainer's. The README SHALL state that atermynal was originally based on termynal.js by Ines Montani and link to it.
+`LICENSE` SHALL keep the original copyright notice of Ines Montani alongside the current maintainer's. The README SHALL state that agentermynal was originally based on termynal.js by Ines Montani and link to it.
 
 #### Scenario: Attribution in the package
 - **WHEN** a consumer reads `LICENSE` and `README.md` in the installed package

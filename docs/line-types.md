@@ -1,8 +1,8 @@
 # Line types
 
-The `data-ty` attribute (or `type` in line data) sets how a line renders.
+The `data-aty` attribute (or `type` in line data) sets how a line renders.
 
-| `data-ty` | Renders as |
+| `data-aty` | Renders as |
 | --- | --- |
 | *(empty)* | Plain output, no animation. |
 | `input` | A shell command typed out behind `$`, with a cursor. |
@@ -15,45 +15,45 @@ The `data-ty` attribute (or `type` in line data) sets how a line renders.
 ## Plain output
 
 ```html
-<span data-ty>12 passed</span>
+<span data-aty>12 passed</span>
 ```
 
 ## input
 
 ```html
-<span data-ty="input">npm test</span>
+<span data-aty="input">npm test</span>
 ```
 
 ## progress
 
 ```html
-<span data-ty="progress"></span>
+<span data-aty="progress"></span>
 ```
 
 ## prompt
 
 ```html
-<span data-ty="prompt">fix the test</span>
+<span data-aty="prompt">fix the test</span>
 ```
 
 ## thinking
 
 ```html
-<span data-ty="thinking">Run the tests first.</span>
+<span data-aty="thinking">Run the tests first.</span>
 ```
 
 ## tool
 
 ```html
-<span data-ty="tool" data-ty-name="Read" data-ty-result="Read 42 lines">src/date.js</span>
-<span data-ty="tool" data-ty-name="Bash" data-ty-status="error"
-    data-ty-result="1 failed&#10;  expected 1, got 2">npm test</span>
+<span data-aty="tool" data-aty-name="Read" data-aty-result="Read 42 lines">src/date.js</span>
+<span data-aty="tool" data-aty-name="Bash" data-aty-status="error"
+    data-aty-result="1 failed&#10;  expected 1, got 2">npm test</span>
 ```
 
 ## response
 
 ```html
-<span data-ty="response">Fixed.
+<span data-aty="response">Fixed.
 
 All tests pass.</span>
 ```
@@ -62,16 +62,16 @@ All tests pass.</span>
 
 | Attribute | Applies to | Description |
 | --- | --- | --- |
-| `data-ty-delay` | all | Pause after this line, in ms. Overrides `lineDelay`. |
-| `data-ty-prompt` | `input`, `prompt`, plain | Marker shown before the line, for example `>>>` or `you:`. |
-| `data-ty-cursor` | `input`, `prompt` | Cursor character for this line. |
-| `data-ty-typeDelay` | `input`, `prompt`, `progress` | Delay per typed character or progress step, in ms. |
-| `data-ty-wordDelay` | `response` | Delay per streamed word, in ms. |
-| `data-ty-duration` | `thinking`, `tool` | How long the spinner runs, in ms. |
-| `data-ty-label` | `thinking` | Label next to the spinner. Default `Thinking…`. |
-| `data-ty-name` | `tool` | Tool name, shown as `Name(args)`. |
-| `data-ty-status` | `tool` | `error` shows `✗` instead of `✓`. |
-| `data-ty-result` | `tool` | Result shown indented below the call. Use `&#10;` for line breaks in HTML. |
-| `data-ty-progressLength`, `data-ty-progressChar`, `data-ty-progressPercent` | `progress` | Bar length, bar character, and the percentage to stop at. |
+| `data-aty-delay` | all | Pause after this line, in ms. Overrides `lineDelay`. |
+| `data-aty-prompt` | `input`, `prompt`, plain | Marker shown before the line, for example `>>>` or `you:`. |
+| `data-aty-cursor` | `input`, `prompt` | Cursor character for this line. |
+| `data-aty-typeDelay` | `input`, `prompt`, `progress` | Delay per typed character or progress step, in ms. |
+| `data-aty-wordDelay` | `response` | Delay per streamed word, in ms. |
+| `data-aty-duration` | `thinking`, `tool` | How long the spinner runs, in ms. |
+| `data-aty-label` | `thinking` | Label next to the spinner. Default `Thinking…`. |
+| `data-aty-name` | `tool` | Tool name, shown as `Name(args)`. |
+| `data-aty-status` | `tool` | `error` shows `✗` instead of `✓`. |
+| `data-aty-result` | `tool` | Result shown indented below the call. Use `&#10;` for line breaks in HTML. |
+| `data-aty-progressLength`, `data-aty-progressChar`, `data-aty-progressPercent` | `progress` | Bar length, bar character, and the percentage to stop at. |
 
-In line data, drop the `data-ty-` prefix: `{ type: 'tool', name: 'Bash', status: 'error' }`.
+In line data, drop the `data-aty-` prefix: `{ type: 'tool', name: 'Bash', status: 'error' }`.

@@ -3,45 +3,45 @@
 Include the stylesheet in your page's `<head>`:
 
 ```html
-<link rel="stylesheet" href="atermynal.css">
+<link rel="stylesheet" href="agentermynal.css">
 ```
 
 ## Data attributes
 
-Create a container and mark each line with a `data-ty` attribute. Everything else in the container is ignored.
+Create a session element and mark each line with a `data-aty` attribute. Everything else in it is ignored.
 
 ```html
-<div id="session" data-ty-title="my-agent">
-    <span data-ty="prompt">fix the failing test</span>
-    <span data-ty="thinking">Run the tests first.</span>
-    <span data-ty="tool" data-ty-name="Bash" data-ty-result="3 passed">npm test</span>
-    <span data-ty="response">All tests pass.</span>
+<div id="session" data-aty-title="my-agent">
+    <span data-aty="prompt">fix the failing test</span>
+    <span data-aty="thinking">Run the tests first.</span>
+    <span data-aty="tool" data-aty-name="Bash" data-aty-result="3 passed">npm test</span>
+    <span data-aty="response">All tests pass.</span>
 </div>
 ```
 
-Then include `atermynal.js` and name the container(s) in `data-atermynal-container`. Separate several containers with `|`, for example `#one|#two`.
+Then include `agentermynal.js` and name the session element(s) in `data-aty-sessions`. Separate several with `|`, for example `#one|#two`.
 
 ```html
-<script src="atermynal.js" data-atermynal-container="#session"></script>
+<script src="agentermynal.js" data-aty-sessions="#session"></script>
 ```
 
-The window title comes from the container's `data-ty-title` attribute. Without it, the title is empty.
+The window title comes from the session element's `data-aty-title` attribute. Without it, the title is empty.
 
 ## From JavaScript
 
 The constructor takes a selector or element and an optional [settings](settings.md) object. `init()` returns a promise that resolves when the animation has finished.
 
 ```javascript
-const widget = new Atermynal('#session', { startDelay: 0, noInit: true });
+const widget = new Agentermynal('#session', { startDelay: 0, noInit: true });
 await widget.init();
 ```
 
 ## Lines as data
 
-Each `lineData` entry becomes one line. `type` sets `data-ty`, `value` sets the text, and any other key sets the matching `data-ty-<key>` attribute.
+Each `lineData` entry becomes one line. `type` sets `data-aty`, `value` sets the text, and any other key sets the matching `data-aty-<key>` attribute.
 
 ```javascript
-new Atermynal('#session', {
+new Agentermynal('#session', {
     lineData: [
         { type: 'prompt', value: 'fix the failing test' },
         { type: 'thinking', value: 'Run the tests first.' },
@@ -51,7 +51,7 @@ new Atermynal('#session', {
 });
 ```
 
-Data lines are added after the container's own lines. Their values are always shown as literal text, never parsed as HTML, so it is safe to pass text you don't control. Plain lines you write as HTML in the container keep their markup; animated lines show only their text.
+Data lines are added after the session element's own lines. Their values are always shown as literal text, never parsed as HTML, so it is safe to pass text you don't control. Plain lines you write as HTML in the session element keep their markup; animated lines show only their text.
 
 ## Accessibility
 
