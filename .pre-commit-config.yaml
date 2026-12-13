@@ -18,7 +18,7 @@ repos:
     hooks:
       - id: openspec-validate
         name: openspec validate
-        entry: openspec validate --all --strict --no-interactive
+        entry: npx --no-install openspec validate --all --strict --no-interactive
         language: system
         files: ^openspec/
         pass_filenames: false
