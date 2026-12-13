@@ -1,0 +1,14 @@
+[project]
+site_name = "atermynal"
+site_description = "Animated agent TUI sessions in the browser."
+site_url = "https://maximiliancw.github.io/atermynal/"
+repo_url = "https://github.com/maximiliancw/atermynal"
+nav = [
+  { "Home" = "index.md" },
+  { "Install" = "install.md" },
+  { "Usage" = "usage.md" },
+  { "Line types" = "line-types.md" },
+  { "Settings" = "settings.md" },
+  { "Theming" = "theming.md" },
+  { "Demo" = "demo.md" },
+]
