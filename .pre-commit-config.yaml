@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://www.schemastore.org/prek.json
+# Generated OpenSpec skills are left untouched.
+exclude: ^(\.agents/|\.claude/skills/)
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: openspec-validate
+        name: openspec validate
+        entry: openspec validate --all --strict --no-interactive
+        language: system
+        files: ^openspec/
+        pass_filenames: false
+
+      - id: npm-test
+        name: npm test
+        entry: npm test
+        language: system
+        files: \.(js|json)$
+        pass_filenames: false
