@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/maximiliancw/agentermynal/compare/v0.2.0...v0.3.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* the package, class and files are now agentermynal / Agentermynal / agentermynal.js and agentermynal.css. Line attributes use data-aty and data-aty-* instead of data-ty*. The session marker data-atermynal is now data-aty-session, the script attribute data-atermynal-container is now data-aty-sessions, CSS variables are --aty-* instead of --atermynal-*, and the default selector is #session.
+
+### Features
+
+* rename to agentermynal and use data-aty attributes ([240d173](https://github.com/maximiliancw/agentermynal/commit/240d173d9e00bf36328ea958313c2215ae6fbdc2))
+
+
+### Bug Fixes
+
+* tag releases as vX.Y.Z without the package name ([bbdd521](https://github.com/maximiliancw/agentermynal/commit/bbdd5212cf3950a171569c17de321d47f356144c))
+
 ## [0.2.0](https://github.com/maximiliancw/atermynal/compare/atermynal-v0.1.0...atermynal-v0.2.0) (2026-12-13)
 
 
