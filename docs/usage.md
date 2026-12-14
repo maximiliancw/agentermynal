@@ -56,3 +56,5 @@ Data lines are added after the session element's own lines. Their values are alw
 ## Accessibility
 
 Spinners, the `∴` marker and the cursor are hidden from screen readers. A finished tool call's marker is announced as `succeeded` or `failed`. Markers such as `$`, `>` and the cursor are CSS pseudo-elements, so they are not copied when a visitor copies the text.
+
+When the user prefers reduced motion (`prefers-reduced-motion: reduce`), the session renders in its final state at once and the cursor does not blink.

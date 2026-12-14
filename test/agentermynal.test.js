@@ -277,3 +277,18 @@ test('Tool status is announced', async () => {
 test('Unmatched selector names the selector', () => {
     assert.throws(() => new Agentermynal('#nope'), /no element matches #nope/);
 });
+
+test('Reduced motion renders the session at once', async () => {
+    globalThis.matchMedia = () => ({ matches: true });
+    try {
+        const t = new Agentermynal(mount('<span data-aterm="prompt">hi</span>'
+            + '<span data-aterm="tool" data-aterm-name="Bash">ls</span>'
+            + '<span data-aterm="response">done</span>'), { noInit: true });
+        const start = Date.now();
+        await t.init();
+        assert.ok(Date.now() - start < 500);
+        assert.match(t.container.textContent, /hi.*Bash.*done/s);
+    } finally {
+        delete globalThis.matchMedia;
+    }
+});

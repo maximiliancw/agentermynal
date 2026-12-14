@@ -134,3 +134,9 @@
         opacity: 0;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-aterm][data-aterm-cursor]::after {
+        animation: none;
+    }
+}

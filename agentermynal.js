@@ -270,9 +270,11 @@ class Agentermynal {
 
     /**
      * Helper function for animation delays, called with `await`.
+     * Skipped when the user prefers reduced motion, so the session renders at once.
      * @param {number} time - Timeout, in ms.
      */
     _wait(time) {
+        if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
         return new Promise(resolve => setTimeout(resolve, time));
     }
 

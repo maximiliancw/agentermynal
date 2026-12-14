@@ -134,3 +134,10 @@ Spinners, the thinking marker and the cursor SHALL be hidden from screen readers
 #### Scenario: Tool status is announced
 - **WHEN** a `tool` line completes
 - **THEN** its marker is exposed to assistive technology as `succeeded`, or `failed` when `status` is `error`
+
+### Requirement: Reduced motion renders the session at once
+When the user prefers reduced motion, the widget SHALL skip all animation delays and render every line in its final state, and the cursor SHALL not blink.
+
+#### Scenario: Reduced motion
+- **WHEN** `prefers-reduced-motion: reduce` matches and a session with `prompt`, `tool` and `response` lines starts
+- **THEN** all lines appear in their final state without waiting for the configured delays
