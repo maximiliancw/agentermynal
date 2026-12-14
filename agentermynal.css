@@ -2,26 +2,26 @@
  * agentermynal.css
  * Based on termynal.js by Ines Montani.
  *
- * Theme a widget by overriding the --aty-* properties on its container.
+ * Theme a widget by overriding the --aterm-* properties on its container.
  *
  * @license MIT
  */
 
-[data-aty-session]:not([data-aty]) {
-    --aty-bg: #1f2329;
-    --aty-fg: #e6e6e6;
-    --aty-dim: #8b929c;
-    --aty-accent: #d78a5f;
-    --aty-ok: #6cc070;
-    --aty-error: #e5636f;
-    --aty-font: 'Fira Mono', Consolas, Menlo, Monaco, 'Courier New', Courier, monospace;
+[data-aterm-session]:not([data-aterm]) {
+    --aterm-bg: #1f2329;
+    --aterm-fg: #e6e6e6;
+    --aterm-dim: #8b929c;
+    --aterm-accent: #d78a5f;
+    --aterm-ok: #6cc070;
+    --aterm-error: #e5636f;
+    --aterm-font: 'Fira Mono', Consolas, Menlo, Monaco, 'Courier New', Courier, monospace;
 
     width: 750px;
     max-width: 100%;
-    background: var(--aty-bg);
-    color: var(--aty-fg);
+    background: var(--aterm-bg);
+    color: var(--aterm-fg);
     font-size: 16px;
-    font-family: var(--aty-font);
+    font-family: var(--aterm-font);
     border-radius: 6px;
     padding: 60px 36px 30px;
     position: relative;
@@ -29,7 +29,7 @@
 }
 
 /* Window buttons, drawn in one pseudo element. */
-[data-aty-session]:not([data-aty])::before {
+[data-aterm-session]:not([data-aterm])::before {
     content: '';
     position: absolute;
     top: 15px;
@@ -41,89 +41,89 @@
     box-shadow: 22px 0 0 #f4c025, 44px 0 0 #3ec930;
 }
 
-[data-aty-session]:not([data-aty])::after {
-    content: attr(data-aty-title);
+[data-aterm-session]:not([data-aterm])::after {
+    content: attr(data-aterm-title);
     position: absolute;
-    color: var(--aty-dim);
+    color: var(--aterm-dim);
     top: 10px;
     left: 0;
     width: 100%;
     text-align: center;
 }
 
-[data-aty] {
+[data-aterm] {
     display: block;
     line-height: 1.7;
     white-space: pre-wrap;
 }
 
-[data-aty]::before {
+[data-aterm]::before {
     /* Set up defaults and ensure empty lines are displayed. */
     content: '';
     display: inline-block;
     vertical-align: top;
 }
 
-[data-aty="input"]::before,
-[data-aty-prompt]::before {
+[data-aterm="input"]::before,
+[data-aterm-prompt]::before {
     margin-right: 0.75em;
-    color: var(--aty-dim);
+    color: var(--aterm-dim);
 }
 
-[data-aty="input"]::before {
+[data-aterm="input"]::before {
     content: '$';
 }
 
-[data-aty][data-aty-prompt]::before {
-    content: attr(data-aty-prompt);
+[data-aterm][data-aterm-prompt]::before {
+    content: attr(data-aterm-prompt);
 }
 
 /* Agent lines */
 
-[data-aty="prompt"] {
+[data-aterm="prompt"] {
     margin-bottom: 0.5em;
 }
 
-[data-aty="prompt"]::before {
-    color: var(--aty-accent);
+[data-aterm="prompt"]::before {
+    color: var(--aterm-accent);
 }
 
-[data-aty="thinking"] {
-    color: var(--aty-dim);
+[data-aterm="thinking"] {
+    color: var(--aterm-dim);
     font-style: italic;
 }
 
-[data-aty="response"] {
+[data-aterm="response"] {
     margin-top: 0.5em;
 }
 
-.aty-marker {
+.aterm-marker {
     display: inline-block;
     width: 1em;
     margin-right: 0.75em;
-    color: var(--aty-accent);
+    color: var(--aterm-accent);
     font-style: normal;
 }
 
-.aty-ok {
-    color: var(--aty-ok);
+.aterm-ok {
+    color: var(--aterm-ok);
 }
 
-.aty-error {
-    color: var(--aty-error);
+.aterm-error {
+    color: var(--aterm-error);
 }
 
 /* Indented to line up with the label, past the 1em marker and its margin. */
-.aty-result {
+.aterm-result {
     display: block;
     padding-left: 1.75em;
-    color: var(--aty-dim);
+    color: var(--aterm-dim);
 }
 
-/* Cursor, on lines only: a container's own data-aty-cursor sets the default and
+/* Cursor, on lines only: a container's own data-aterm-cursor sets the default and
    must not replace its title. The empty alt text keeps it out of the accessible text. */
-[data-aty][data-aty-cursor]::after {
-    content: attr(data-aty-cursor) / "";
+[data-aterm][data-aterm-cursor]::after {
+    content: attr(data-aterm-cursor) / "";
     font-family: monospace;
     margin-left: 0.5em;
     animation: blink 1s infinite;
@@ -132,5 +132,11 @@
 @keyframes blink {
     50% {
         opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-aterm][data-aterm-cursor]::after {
+        animation: none;
     }
 }

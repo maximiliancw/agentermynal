@@ -1,10 +1,9 @@
 # Settings
 
-Pass settings to the constructor, or set them as `data-aty-<name>` attributes on the session element (for example `data-aty-startDelay="0"`); `prefix`, `noInit` and `lineData` work only in the constructor. A value of `0` is honoured.
+Pass settings to the constructor, or set them as `data-aterm-<name>` attributes on the session element (for example `data-aterm-startDelay="0"`); `noInit` and `lineData` work only in the constructor. A value of `0` is honoured.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `prefix` | string | `aty` | Prefix for data attributes. `agentermynal.css` assumes `aty`. |
 | `startDelay` | number | `600` | Delay before the animation starts, in ms. |
 | `typeDelay` | number | `90` | Delay between typed characters and progress steps, in ms. |
 | `lineDelay` | number | `1500` | Delay after each line, in ms. |
