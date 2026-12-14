@@ -50,12 +50,17 @@ test('Script attribute starts the widget', async () => {
     const script = document.createElement('script');
     script.setAttribute('data-aterm-sessions', '#a|#missing|#b');
     Object.defineProperty(document, 'currentScript', { value: script, configurable: true });
+    const warnReal = console.warn;
+    const warnings = [];
+    console.warn = message => warnings.push(message);
     try {
         delete require.cache[require.resolve('../agentermynal.js')];
         require('../agentermynal.js');
     } finally {
         delete document.currentScript;
+        console.warn = warnReal;
     }
+    assert.deepEqual(warnings, ['agentermynal: no element matches #missing']);
     await sleep(50);
     for (const [id, text] of [['#a', 'one'], ['#b', 'two']]) {
         const container = document.querySelector(id);
@@ -280,15 +285,18 @@ test('Unmatched selector names the selector', () => {
 
 test('Reduced motion renders the session at once', async () => {
     globalThis.matchMedia = () => ({ matches: true });
+    const setTimeoutReal = globalThis.setTimeout;
+    let timers = 0;
+    globalThis.setTimeout = (...args) => { timers++; return setTimeoutReal(...args); };
     try {
         const t = new Agentermynal(mount('<span data-aterm="prompt">hi</span>'
             + '<span data-aterm="tool" data-aterm-name="Bash">ls</span>'
             + '<span data-aterm="response">done</span>'), { noInit: true });
-        const start = Date.now();
         await t.init();
-        assert.ok(Date.now() - start < 500);
+        assert.equal(timers, 0);
         assert.match(t.container.textContent, /hi.*Bash.*done/s);
     } finally {
+        globalThis.setTimeout = setTimeoutReal;
         delete globalThis.matchMedia;
     }
 });

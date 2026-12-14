@@ -11,12 +11,12 @@
 'use strict';
 
 /** Generate an agent session widget. */
-/** Data-attribute prefix that agentermynal.css styles; its classes use `aterm-` too. */
-const ATTR = 'data-aterm';
-
 class Agentermynal {
     /** Braille frames cycled by the thinking and tool spinners. */
     static SPINNER = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
+
+    /** Data-attribute prefix that agentermynal.css styles; its classes use `aterm-` too. */
+    static ATTR = 'data-aterm';
 
     /**
      * Construct the widget's settings.
@@ -34,11 +34,14 @@ class Agentermynal {
      * @param {string} options.cursor – Character to use for cursor, defaults to ▋.
      * @param {Object[]} options.lineData - Dynamically loaded line data objects.
      * @param {boolean} options.noInit - Don't initialise the animation.
+     * @throws {Error} When `container` is a selector that matches no element.
      */
     constructor(container = '#session', options = {}) {
         this.container = (typeof container === 'string') ? document.querySelector(container) : container;
         if (!this.container) throw new Error(`agentermynal: no element matches ${container}`);
         this.options = options;
+        // Live query: `.matches` follows the user's setting; `_wait` reads it, so it is built once.
+        this.reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
         this.startDelay = this._opt('startDelay', 600);
         this.typeDelay = this._opt('typeDelay', 90);
         this.lineDelay = this._opt('lineDelay', 1500);
@@ -59,9 +62,9 @@ class Agentermynal {
      */
     init() {
         // Set the marker first so the widget CSS applies before the container is measured.
-        this.container.setAttribute(`${ATTR}-session`, '');
+        this.container.setAttribute(`${Agentermynal.ATTR}-session`, '');
         // Appends dynamically loaded lines to existing line elements.
-        this.lines = [...this.container.querySelectorAll(`[${ATTR}]`)].concat(this.lineData);
+        this.lines = [...this.container.querySelectorAll(`[${Agentermynal.ATTR}]`)].concat(this.lineData);
 
         /**
          * Calculates width and height of Agentermynal container.
@@ -84,7 +87,7 @@ class Agentermynal {
         await this._wait(this.startDelay);
 
         for (let line of this.lines) {
-            const type = line.getAttribute(ATTR);
+            const type = line.getAttribute(Agentermynal.ATTR);
 
             if (type == 'input') await this.type(line);
             else if (type == 'prompt') await this.prompt(line);
@@ -95,7 +98,7 @@ class Agentermynal {
             else this.container.appendChild(line);
 
             await this._wait(this._lineOpt(line, 'lineDelay', 'delay'));
-            line.removeAttribute(`${ATTR}-cursor`);
+            line.removeAttribute(`${Agentermynal.ATTR}-cursor`);
         }
     }
 
@@ -104,7 +107,7 @@ class Agentermynal {
      * @param {Node} line - The line element to render.
      */
     async type(line) {
-        line.setAttribute(`${ATTR}-cursor`, this._lineOpt(line, 'cursor'));
+        line.setAttribute(`${Agentermynal.ATTR}-cursor`, this._lineOpt(line, 'cursor'));
         await this._reveal(line, [...line.textContent], this._lineOpt(line, 'typeDelay'));
     }
 
@@ -113,7 +116,7 @@ class Agentermynal {
      * @param {Node} line - The line element to render.
      */
     async prompt(line) {
-        line.setAttribute(`${ATTR}-prompt`, this._lineOpt(line, 'promptMarker', 'prompt'));
+        line.setAttribute(`${Agentermynal.ATTR}-prompt`, this._lineOpt(line, 'promptMarker', 'prompt'));
         await this.type(line);
     }
 
@@ -262,7 +265,7 @@ class Agentermynal {
      * @param {*} fallback - Value when the attribute is absent or not a valid number.
      */
     _attr(el, name, fallback) {
-        const value = el.getAttribute(`${ATTR}-${name}`);
+        const value = el.getAttribute(`${Agentermynal.ATTR}-${name}`);
         if (value === null) return fallback;
         if (typeof fallback !== 'number') return value;
         return value.trim() !== '' && isFinite(value) ? Number(value) : fallback;
@@ -274,7 +277,7 @@ class Agentermynal {
      * @param {number} time - Timeout, in ms.
      */
     _wait(time) {
-        if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+        if (this.reducedMotion?.matches) return Promise.resolve();
         return new Promise(resolve => setTimeout(resolve, time));
     }
 
@@ -288,12 +291,12 @@ class Agentermynal {
     lineDataToElements(lineData) {
         return lineData.map(line => {
             const span = document.createElement('span');
-            span.setAttribute(ATTR, '');
+            span.setAttribute(Agentermynal.ATTR, '');
             for (let [key, value] of Object.entries(line)) {
                 if (value == null) continue;
-                if (key === 'type') span.setAttribute(ATTR, String(value));
+                if (key === 'type') span.setAttribute(Agentermynal.ATTR, String(value));
                 else if (key === 'value') span.textContent = String(value);
-                else span.setAttribute(`${ATTR}-${key}`, String(value));
+                else span.setAttribute(`${Agentermynal.ATTR}-${key}`, String(value));
             }
             return span;
         });
@@ -303,7 +306,7 @@ class Agentermynal {
 /**
 * HTML API: If current script has container(s) specified, initialise Agentermynal.
 */
-globalThis.document?.currentScript?.getAttribute(`${ATTR}-sessions`)
+globalThis.document?.currentScript?.getAttribute(`${Agentermynal.ATTR}-sessions`)
     ?.split('|').forEach(selector => {
         try { new Agentermynal(selector); } catch (e) { console.warn(e.message); }
     });
