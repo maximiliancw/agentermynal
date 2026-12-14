@@ -1,6 +1,6 @@
 {
   "name": "agentermynal",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Animated agent TUI sessions in the browser, originally based on termynal.js",
   "license": "MIT",
   "main": "agentermynal.js",

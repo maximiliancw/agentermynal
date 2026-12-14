@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.0](https://github.com/maximiliancw/agentermynal/compare/v0.3.0...v0.4.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* line attributes are now data-aterm and data-aterm-* instead of data-aty*, the session marker is data-aterm-session, the script attribute is data-aterm-sessions, CSS classes are aterm-* and CSS variables are --aterm-*. The prefix option is removed; agentermynal.css only ever styled one prefix.
+
+### Features
+
+* use data-aterm attributes and drop the prefix option ([2d431ae](https://github.com/maximiliancw/agentermynal/commit/2d431aee5d05a812ed906f5424ba900bec39e716))
+
+
+### Bug Fixes
+
+* name the selector when it matches no element ([1a21937](https://github.com/maximiliancw/agentermynal/commit/1a21937fdc27462127aacaa46cfbeb44415ae034))
+* render the session at once when the user prefers reduced motion ([3f8ab30](https://github.com/maximiliancw/agentermynal/commit/3f8ab30df95c97c41bdbe9579cd27150aaf3805b))
+
 ## [0.3.0](https://github.com/maximiliancw/agentermynal/compare/v0.2.0...v0.3.0) (2026-12-14)
 
 
