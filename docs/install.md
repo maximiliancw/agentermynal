@@ -14,7 +14,7 @@ Download `agentermynal.js` and `agentermynal.css` from the [repository](https://
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/agentermynal/agentermynal.css">
-<script src="https://cdn.jsdelivr.net/npm/agentermynal/agentermynal.js" data-aty-sessions="#session"></script>
+<script src="https://cdn.jsdelivr.net/npm/agentermynal/agentermynal.js" data-aterm-sessions="#session"></script>
 ```
 
 unpkg works too: `https://unpkg.com/agentermynal/agentermynal.js`. Pin a version in production, for example `agentermynal@<version>`.

@@ -21,9 +21,9 @@ function widget(html, options = {}) {
             ms,
             line,
             text: line?.textContent,
-            cursor: line?.hasAttribute('data-aty-cursor'),
+            cursor: line?.hasAttribute('data-aterm-cursor'),
             ...(line && parts(line)),
-            hidden: line?.querySelector('.aty-marker')?.getAttribute('aria-hidden'),
+            hidden: line?.querySelector('.aterm-marker')?.getAttribute('aria-hidden'),
         });
     };
     return t;
@@ -37,18 +37,18 @@ function states(t, line) {
 }
 
 function parts(line) {
-    const text = cls => line.querySelector(`.aty-${cls}`)?.textContent;
+    const text = cls => line.querySelector(`.aterm-${cls}`)?.textContent;
     return { marker: text('marker'), label: text('label'), result: text('result') };
 }
 
 // Widget initialisation and timing options
 
 test('Script attribute starts the widget', async () => {
-    const zero = 'data-aty-startDelay="0" data-aty-lineDelay="0"';
-    document.body.innerHTML = `<div id="a" ${zero}><span data-aty>one</span></div>`
-        + `<div id="b" ${zero}><span data-aty>two</span></div>`;
+    const zero = 'data-aterm-startDelay="0" data-aterm-lineDelay="0"';
+    document.body.innerHTML = `<div id="a" ${zero}><span data-aterm>one</span></div>`
+        + `<div id="b" ${zero}><span data-aterm>two</span></div>`;
     const script = document.createElement('script');
-    script.setAttribute('data-aty-sessions', '#a|#missing|#b');
+    script.setAttribute('data-aterm-sessions', '#a|#missing|#b');
     Object.defineProperty(document, 'currentScript', { value: script, configurable: true });
     try {
         delete require.cache[require.resolve('../agentermynal.js')];
@@ -59,29 +59,29 @@ test('Script attribute starts the widget', async () => {
     await sleep(50);
     for (const [id, text] of [['#a', 'one'], ['#b', 'two']]) {
         const container = document.querySelector(id);
-        assert.ok(container.hasAttribute('data-aty-session'));
+        assert.ok(container.hasAttribute('data-aterm-session'));
         assert.equal(container.textContent, text);
     }
 });
 
 test('Markup lines precede data lines', async () => {
-    const t = widget('<span data-aty>markup</span>', { lineData: [{ value: 'data' }] });
+    const t = widget('<span data-aterm>markup</span>', { lineData: [{ value: 'data' }] });
     await t.init();
     assert.deepEqual([...t.container.children].map(c => c.textContent), ['markup', 'data']);
 });
 
 test('noInit defers the start', async () => {
-    const container = mount('<span data-aty="input">ls</span>');
+    const container = mount('<span data-aterm="input">ls</span>');
     const before = container.innerHTML;
     const t = new Agentermynal(container, { ...ZERO, noInit: true });
     assert.equal(container.innerHTML, before);
     await t.init();
-    assert.ok(container.hasAttribute('data-aty-session'));
+    assert.ok(container.hasAttribute('data-aterm-session'));
     assert.equal(container.textContent, 'ls');
 });
 
 test('Per-line delay overrides widget delay', async () => {
-    const t = widget('<span data-aty data-aty-delay="0">a</span><span data-aty>b</span>', { lineDelay: 1000 });
+    const t = widget('<span data-aterm data-aterm-delay="0">a</span><span data-aterm>b</span>', { lineDelay: 1000 });
     await t.init();
     const [a, b] = t.container.children;
     assert.deepEqual(waitsFor(t, a).map(w => w.ms), [0]);
@@ -89,13 +89,13 @@ test('Per-line delay overrides widget delay', async () => {
 });
 
 const SESSION = `
-<span data-aty="prompt">fix the tests</span>
-<span data-aty="thinking">Check the failing test first.</span>
-<span data-aty="tool" data-aty-name="Bash" data-aty-result="3 passed">npm test</span>
-<span data-aty="input">ls</span>
-<span data-aty="progress"></span>
-<span data-aty="response">All tests pass.</span>
-<span data-aty>done</span>`;
+<span data-aterm="prompt">fix the tests</span>
+<span data-aterm="thinking">Check the failing test first.</span>
+<span data-aterm="tool" data-aterm-name="Bash" data-aterm-result="3 passed">npm test</span>
+<span data-aterm="input">ls</span>
+<span data-aterm="progress"></span>
+<span data-aterm="response">All tests pass.</span>
+<span data-aterm>done</span>`;
 
 test('Zero widget delays', async () => {
     const t = widget(SESSION);
@@ -135,7 +135,7 @@ test('Mixed session', async () => {
     const t = widget(SESSION);
     await t.init();
     const lines = [...t.container.children];
-    assert.deepEqual(lines.map(l => l.getAttribute('data-aty')),
+    assert.deepEqual(lines.map(l => l.getAttribute('data-aterm')),
         ['prompt', 'thinking', 'tool', 'input', 'progress', 'response', '']);
     const input = lines[3];
     assert.deepEqual(states(t, input), ['', 'l', 'ls']);
@@ -145,7 +145,7 @@ test('Mixed session', async () => {
 });
 
 test('Progress stops at the maximum percent', async () => {
-    const t = widget('<span data-aty="progress" data-aty-progressLength="10" data-aty-progressPercent="50"></span>');
+    const t = widget('<span data-aterm="progress" data-aterm-progressLength="10" data-aterm-progressPercent="50"></span>');
     await t.init();
     assert.equal(t.container.firstElementChild.textContent, '█████ 50%');
 });
@@ -153,38 +153,38 @@ test('Progress stops at the maximum percent', async () => {
 // Prompt lines
 
 test('Prompt is typed out', async () => {
-    const t = widget('<span data-aty="prompt">fix the tests</span>');
+    const t = widget('<span data-aterm="prompt">fix the tests</span>');
     await t.init();
     const line = t.container.firstElementChild;
     const text = 'fix the tests';
     assert.deepEqual(states(t, line), [...text].map((_, i) => text.slice(0, i)).concat(text));
     const typing = waitsFor(t, line).filter(w => w.text !== text);
     assert.ok(typing.every(w => w.cursor));
-    assert.equal(line.hasAttribute('data-aty-cursor'), false);
+    assert.equal(line.hasAttribute('data-aterm-cursor'), false);
 });
 
 test('Per-line cursor overrides the widget cursor', async () => {
-    const t = widget('<span data-aty="input" data-aty-cursor="|">ls</span>');
+    const t = widget('<span data-aterm="input" data-aterm-cursor="|">ls</span>');
     const line = t.container.firstElementChild;
     const seen = [];
-    t._wait = async () => seen.push(line.getAttribute('data-aty-cursor'));
+    t._wait = async () => seen.push(line.getAttribute('data-aterm-cursor'));
     await t.init();
     assert.ok(seen.includes('|'));
     assert.ok(!seen.includes('▋'));
 });
 
 test('Custom prompt marker', async () => {
-    const t = widget('<span data-aty="prompt" data-aty-prompt="you:">hi</span><span data-aty="prompt">hi</span>');
+    const t = widget('<span data-aterm="prompt" data-aterm-prompt="you:">hi</span><span data-aterm="prompt">hi</span>');
     await t.init();
     const [custom, plain] = t.container.children;
-    assert.equal(custom.getAttribute('data-aty-prompt'), 'you:');
-    assert.equal(plain.getAttribute('data-aty-prompt'), '>');
+    assert.equal(custom.getAttribute('data-aterm-prompt'), 'you:');
+    assert.equal(plain.getAttribute('data-aterm-prompt'), '>');
 });
 
 // Response lines
 
 test('Response streams in words', async () => {
-    const t = widget('<span data-aty="response">All tests pass.</span>');
+    const t = widget('<span data-aterm="response">All tests pass.</span>');
     await t.init();
     const line = t.container.firstElementChild;
     assert.deepEqual(states(t, line).filter(Boolean), ['All', 'All tests', 'All tests pass.']);
@@ -200,7 +200,7 @@ test('Line breaks survive streaming', async () => {
 // Thinking lines
 
 test('Thinking resolves to its text', async () => {
-    const t = widget('<span data-aty="thinking" data-aty-duration="300">Check the failing test first.</span>');
+    const t = widget('<span data-aterm="thinking" data-aterm-duration="300">Check the failing test first.</span>');
     await t.init();
     const line = t.container.firstElementChild;
     const running = waitsFor(t, line).find(w => w.ms === 300);
@@ -211,34 +211,34 @@ test('Thinking resolves to its text', async () => {
 });
 
 test('Thinking without text keeps the label', async () => {
-    const t = widget('<span data-aty="thinking"></span>');
+    const t = widget('<span data-aterm="thinking"></span>');
     await t.init();
     assert.deepEqual(parts(t.container.firstElementChild), { marker: '∴', label: 'Thinking…', result: undefined });
 });
 
 test('Spinner animates while running and stops afterwards', async () => {
-    const container = mount('<span data-aty="thinking" data-aty-duration="250"></span>');
+    const container = mount('<span data-aterm="thinking" data-aterm-duration="250"></span>');
     const t = new Agentermynal(container, { ...ZERO, noInit: true });
     const frames = new Set();
     const done = t.init();
-    const poll = setInterval(() => frames.add(container.querySelector('.aty-marker')?.textContent), 20);
+    const poll = setInterval(() => frames.add(container.querySelector('.aterm-marker')?.textContent), 20);
     await done;
     clearInterval(poll);
     assert.ok(frames.size > 2, `saw frames ${[...frames]}`);
     await sleep(100);
-    assert.equal(container.querySelector('.aty-marker').textContent, '∴');
+    assert.equal(container.querySelector('.aterm-marker').textContent, '∴');
 });
 
 // Tool lines
 
 test('Successful tool call', async () => {
-    const t = widget('<span data-aty="tool" data-aty-name="Bash" data-aty-result="3 passed">npm test</span>');
+    const t = widget('<span data-aterm="tool" data-aterm-name="Bash" data-aterm-result="3 passed">npm test</span>');
     await t.init();
     assert.deepEqual(parts(t.container.firstElementChild), { marker: '✓', label: 'Bash(npm test)', result: '3 passed' });
 });
 
 test('Failed tool call', async () => {
-    const t = widget('<span data-aty="tool" data-aty-name="Bash" data-aty-status="error">npm test</span>');
+    const t = widget('<span data-aterm="tool" data-aterm-name="Bash" data-aterm-status="error">npm test</span>');
     await t.init();
     assert.deepEqual(parts(t.container.firstElementChild), { marker: '✗', label: 'Bash(npm test)', result: undefined });
 });
@@ -247,13 +247,13 @@ test('Multi-line result', async () => {
     const result = '3 passed\n1 skipped';
     const t = widget('', { lineData: [{ type: 'tool', name: 'Bash', value: 'npm test', result }] });
     await t.init();
-    const results = t.container.querySelectorAll('.aty-result');
+    const results = t.container.querySelectorAll('.aterm-result');
     assert.equal(results.length, 1);
     assert.equal(results[0].textContent, result);
 });
 
 test('Spinner is hidden', async () => {
-    const t = widget('<span data-aty="tool" data-aty-name="Bash" data-aty-duration="500">npm test</span>');
+    const t = widget('<span data-aterm="tool" data-aterm-name="Bash" data-aterm-duration="500">npm test</span>');
     await t.init();
     const running = t.waits.find(w => w.ms === 500);
     assert.equal(running.hidden, 'true');
@@ -261,11 +261,11 @@ test('Spinner is hidden', async () => {
 });
 
 test('Tool status is announced', async () => {
-    const t = widget('<span data-aty="tool" data-aty-name="Bash">a</span>'
-        + '<span data-aty="tool" data-aty-name="Bash" data-aty-status="error">b</span>'
-        + '<span data-aty="thinking"></span>');
+    const t = widget('<span data-aterm="tool" data-aterm-name="Bash">a</span>'
+        + '<span data-aterm="tool" data-aterm-name="Bash" data-aterm-status="error">b</span>'
+        + '<span data-aterm="thinking"></span>');
     await t.init();
-    const [ok, failed, thinking] = [...t.container.querySelectorAll('.aty-marker')];
+    const [ok, failed, thinking] = [...t.container.querySelectorAll('.aterm-marker')];
     for (const [marker, label] of [[ok, 'succeeded'], [failed, 'failed']]) {
         assert.equal(marker.hasAttribute('aria-hidden'), false);
         assert.equal(marker.getAttribute('role'), 'img');

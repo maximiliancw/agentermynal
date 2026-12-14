@@ -10,7 +10,7 @@ Turns a list of session lines, authored in HTML or passed as data, into a timed 
 The widget SHALL start from a script attribute naming one or more session elements, separated by `|`, or from a constructor call with a session element and options. Lines come from the session element's marked children followed by any `lineData` entries.
 
 #### Scenario: Script attribute starts the widget
-- **WHEN** the script is included with `data-aty-sessions="#a|#b"`
+- **WHEN** the script is included with `data-aterm-sessions="#a|#b"`
 - **THEN** both `#a` and `#b` are animated
 
 #### Scenario: Markup lines precede data lines
@@ -106,17 +106,17 @@ Delays SHALL be configurable per widget, through options or session element attr
 - **THEN** it renders the whole session without waiting on any of the defaults
 
 ### Requirement: Window title
-The window chrome SHALL display the session element's `data-aty-title` value as its title, and no title when the attribute is absent.
+The window chrome SHALL display the session element's `data-aterm-title` value as its title, and no title when the attribute is absent.
 
 #### Scenario: Title shown
-- **WHEN** the session element has `data-aty-title="my-agent"`
+- **WHEN** the session element has `data-aterm-title="my-agent"`
 - **THEN** the window title reads `my-agent`
 
 ### Requirement: Theming
-Colours and the font SHALL be controlled by custom properties prefixed `--aty-` on the session element. Overriding them on one session element does not affect others.
+Colours and the font SHALL be controlled by custom properties prefixed `--aterm-` on the session element. Overriding them on one session element does not affect others.
 
 #### Scenario: Per-session theme
-- **WHEN** one session element sets `--aty-bg` to white and a second sets nothing
+- **WHEN** one session element sets `--aterm-bg` to white and a second sets nothing
 - **THEN** only the first session element has a white background
 
 ### Requirement: Decorative glyphs are hidden from assistive technology

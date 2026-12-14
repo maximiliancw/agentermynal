@@ -4,18 +4,18 @@ Colours and the font are CSS custom properties on the session element. Override 
 
 ```css
 #session {
-    --aty-bg: #2b2140;
+    --aterm-bg: #2b2140;
 }
 ```
 
 | Property | Used for |
 | --- | --- |
-| `--aty-bg` | Window background. |
-| `--aty-fg` | Text. |
-| `--aty-dim` | Title, `$` marker, thinking text, tool results. |
-| `--aty-accent` | Prompt marker, spinners. |
-| `--aty-ok` | `✓` marker. |
-| `--aty-error` | `✗` marker. |
-| `--aty-font` | Font family. |
+| `--aterm-bg` | Window background. |
+| `--aterm-fg` | Text. |
+| `--aterm-dim` | Title, `$` marker, thinking text, tool results. |
+| `--aterm-accent` | Prompt marker, spinners. |
+| `--aterm-ok` | `✓` marker. |
+| `--aterm-error` | `✗` marker. |
+| `--aterm-font` | Font family. |
 
-For anything else, add your own rules, for example `[data-aty-prompt=">>>"]::before { color: red; }`.
+For anything else, add your own rules, for example `[data-aterm-prompt=">>>"]::before { color: red; }`.

@@ -11,13 +11,13 @@ npm install agentermynal
 ```html
 <link rel="stylesheet" href="agentermynal.css">
 
-<div id="session" data-aty-title="my-agent">
-    <span data-aty="prompt">fix the failing test</span>
-    <span data-aty="tool" data-aty-name="Bash" data-aty-result="3 passed">npm test</span>
-    <span data-aty="response">All tests pass.</span>
+<div id="session" data-aterm-title="my-agent">
+    <span data-aterm="prompt">fix the failing test</span>
+    <span data-aterm="tool" data-aterm-name="Bash" data-aterm-result="3 passed">npm test</span>
+    <span data-aterm="response">All tests pass.</span>
 </div>
 
-<script src="agentermynal.js" data-aty-sessions="#session"></script>
+<script src="agentermynal.js" data-aterm-sessions="#session"></script>
 ```
 
 Full documentation, line types, settings, theming and a live demo: <https://maximiliancw.github.io/agentermynal/>

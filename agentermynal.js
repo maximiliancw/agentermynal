@@ -11,8 +11,8 @@
 'use strict';
 
 /** Generate an agent session widget. */
-/** Default data-attribute prefix; agentermynal.css assumes it. */
-const PREFIX = 'aty';
+/** Data-attribute prefix that agentermynal.css styles; its classes use `aterm-` too. */
+const ATTR = 'data-aterm';
 
 class Agentermynal {
     /** Braille frames cycled by the thinking and tool spinners. */
@@ -22,7 +22,6 @@ class Agentermynal {
      * Construct the widget's settings.
      * @param {(string|Node)=} container - Query selector or container element.
      * @param {Object=} options - Custom settings.
-     * @param {string} options.prefix - Prefix to use for data attributes; agentermynal.css assumes `aty`.
      * @param {number} options.startDelay - Delay before animation, in ms.
      * @param {number} options.typeDelay - Delay between each typed character, in ms.
      * @param {number} options.lineDelay - Delay between each line, in ms.
@@ -39,7 +38,6 @@ class Agentermynal {
     constructor(container = '#session', options = {}) {
         this.container = (typeof container === 'string') ? document.querySelector(container) : container;
         this.options = options;
-        this.pfx = `data-${options.prefix || PREFIX}`;
         this.startDelay = this._opt('startDelay', 600);
         this.typeDelay = this._opt('typeDelay', 90);
         this.lineDelay = this._opt('lineDelay', 1500);
@@ -60,9 +58,9 @@ class Agentermynal {
      */
     init() {
         // Set the marker first so the widget CSS applies before the container is measured.
-        this.container.setAttribute(`${this.pfx}-session`, '');
+        this.container.setAttribute(`${ATTR}-session`, '');
         // Appends dynamically loaded lines to existing line elements.
-        this.lines = [...this.container.querySelectorAll(`[${this.pfx}]`)].concat(this.lineData);
+        this.lines = [...this.container.querySelectorAll(`[${ATTR}]`)].concat(this.lineData);
 
         /**
          * Calculates width and height of Agentermynal container.
@@ -85,7 +83,7 @@ class Agentermynal {
         await this._wait(this.startDelay);
 
         for (let line of this.lines) {
-            const type = line.getAttribute(this.pfx);
+            const type = line.getAttribute(ATTR);
 
             if (type == 'input') await this.type(line);
             else if (type == 'prompt') await this.prompt(line);
@@ -96,7 +94,7 @@ class Agentermynal {
             else this.container.appendChild(line);
 
             await this._wait(this._lineOpt(line, 'lineDelay', 'delay'));
-            line.removeAttribute(`${this.pfx}-cursor`);
+            line.removeAttribute(`${ATTR}-cursor`);
         }
     }
 
@@ -105,7 +103,7 @@ class Agentermynal {
      * @param {Node} line - The line element to render.
      */
     async type(line) {
-        line.setAttribute(`${this.pfx}-cursor`, this._lineOpt(line, 'cursor'));
+        line.setAttribute(`${ATTR}-cursor`, this._lineOpt(line, 'cursor'));
         await this._reveal(line, [...line.textContent], this._lineOpt(line, 'typeDelay'));
     }
 
@@ -114,7 +112,7 @@ class Agentermynal {
      * @param {Node} line - The line element to render.
      */
     async prompt(line) {
-        line.setAttribute(`${this.pfx}-prompt`, this._lineOpt(line, 'promptMarker', 'prompt'));
+        line.setAttribute(`${ATTR}-prompt`, this._lineOpt(line, 'promptMarker', 'prompt'));
         await this.type(line);
     }
 
@@ -145,7 +143,7 @@ class Agentermynal {
     async tool(line) {
         const [marker] = await this._spin(line, `${this._attr(line, 'name', '')}(${line.textContent})`);
         const [glyph, status, label] = this._attr(line, 'status') === 'error'
-            ? ['✗', 'aty-error', 'failed'] : ['✓', 'aty-ok', 'succeeded'];
+            ? ['✗', 'aterm-error', 'failed'] : ['✓', 'aterm-ok', 'succeeded'];
         marker.textContent = glyph;
         marker.classList.add(status);
         // The final status is announced; only the spinner is decorative.
@@ -226,13 +224,13 @@ class Agentermynal {
 
     /**
      * Create an internal line part.
-     * @param {string} name - Part name, used as the `aty-<name>` class.
+     * @param {string} name - Part name, used as the `aterm-<name>` class.
      * @param {string} text - Text content.
      * @returns {Element}
      */
     _part(name, text) {
         const span = document.createElement('span');
-        span.className = `aty-${name}`;
+        span.className = `aterm-${name}`;
         span.textContent = text;
         return span;
     }
@@ -257,13 +255,13 @@ class Agentermynal {
     }
 
     /**
-     * Read a `data-<prefix>-<name>` attribute, as a number when the fallback is one.
+     * Read a `data-aterm-<name>` attribute, as a number when the fallback is one.
      * @param {Element} el - Element to read from.
      * @param {string} name - Attribute suffix.
      * @param {*} fallback - Value when the attribute is absent or not a valid number.
      */
     _attr(el, name, fallback) {
-        const value = el.getAttribute(`${this.pfx}-${name}`);
+        const value = el.getAttribute(`${ATTR}-${name}`);
         if (value === null) return fallback;
         if (typeof fallback !== 'number') return value;
         return value.trim() !== '' && isFinite(value) ? Number(value) : fallback;
@@ -287,12 +285,12 @@ class Agentermynal {
     lineDataToElements(lineData) {
         return lineData.map(line => {
             const span = document.createElement('span');
-            span.setAttribute(this.pfx, '');
+            span.setAttribute(ATTR, '');
             for (let [key, value] of Object.entries(line)) {
                 if (value == null) continue;
-                if (key === 'type') span.setAttribute(this.pfx, String(value));
+                if (key === 'type') span.setAttribute(ATTR, String(value));
                 else if (key === 'value') span.textContent = String(value);
-                else span.setAttribute(`${this.pfx}-${key}`, String(value));
+                else span.setAttribute(`${ATTR}-${key}`, String(value));
             }
             return span;
         });
@@ -302,7 +300,7 @@ class Agentermynal {
 /**
 * HTML API: If current script has container(s) specified, initialise Agentermynal.
 */
-globalThis.document?.currentScript?.getAttribute(`data-${PREFIX}-sessions`)
+globalThis.document?.currentScript?.getAttribute(`${ATTR}-sessions`)
     ?.split('|').forEach(selector => {
         const container = document.querySelector(selector);
         if (container) new Agentermynal(container);

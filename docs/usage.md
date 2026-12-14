@@ -8,24 +8,24 @@ Include the stylesheet in your page's `<head>`:
 
 ## Data attributes
 
-Create a session element and mark each line with a `data-aty` attribute. Everything else in it is ignored.
+Create a session element and mark each line with a `data-aterm` attribute. Everything else in it is ignored.
 
 ```html
-<div id="session" data-aty-title="my-agent">
-    <span data-aty="prompt">fix the failing test</span>
-    <span data-aty="thinking">Run the tests first.</span>
-    <span data-aty="tool" data-aty-name="Bash" data-aty-result="3 passed">npm test</span>
-    <span data-aty="response">All tests pass.</span>
+<div id="session" data-aterm-title="my-agent">
+    <span data-aterm="prompt">fix the failing test</span>
+    <span data-aterm="thinking">Run the tests first.</span>
+    <span data-aterm="tool" data-aterm-name="Bash" data-aterm-result="3 passed">npm test</span>
+    <span data-aterm="response">All tests pass.</span>
 </div>
 ```
 
-Then include `agentermynal.js` and name the session element(s) in `data-aty-sessions`. Separate several with `|`, for example `#one|#two`.
+Then include `agentermynal.js` and name the session element(s) in `data-aterm-sessions`. Separate several with `|`, for example `#one|#two`.
 
 ```html
-<script src="agentermynal.js" data-aty-sessions="#session"></script>
+<script src="agentermynal.js" data-aterm-sessions="#session"></script>
 ```
 
-The window title comes from the session element's `data-aty-title` attribute. Without it, the title is empty.
+The window title comes from the session element's `data-aterm-title` attribute. Without it, the title is empty.
 
 ## From JavaScript
 
@@ -38,7 +38,7 @@ await widget.init();
 
 ## Lines as data
 
-Each `lineData` entry becomes one line. `type` sets `data-aty`, `value` sets the text, and any other key sets the matching `data-aty-<key>` attribute.
+Each `lineData` entry becomes one line. `type` sets `data-aterm`, `value` sets the text, and any other key sets the matching `data-aterm-<key>` attribute.
 
 ```javascript
 new Agentermynal('#session', {
