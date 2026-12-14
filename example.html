@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <title>atermynal.js example</title>
+        <title>agentermynal.js example</title>
         <meta charset="utf-8">
-        <!-- include the atermynal stylesheet -->
-        <link rel="stylesheet" href="atermynal.css">
+        <!-- include the agentermynal stylesheet -->
+        <link rel="stylesheet" href="agentermynal.css">
         <!-- some custom styles for the page -->
         <style>
             body {
@@ -19,36 +19,36 @@
             }
             /* A second widget with its own theme. */
             #themed {
-                --atermynal-bg: #2b2140;
+                --aty-bg: #2b2140;
             }
         </style>
     </head>
     <body>
         <!-- an agent session, authored as HTML -->
-        <div id="session" data-atermynal data-ty-title="my-agent">
-            <span data-ty="prompt">the date parser test is failing, can you fix it?</span>
-            <span data-ty="thinking">The failure mentions a time zone. Run the test first.</span>
-            <span data-ty="tool" data-ty-name="Bash" data-ty-status="error"
-                data-ty-result="✗ parses date-only strings&#10;  expected 2026-01-01, got 2025-12-31">npm test -- date</span>
-            <span data-ty="tool" data-ty-name="Read" data-ty-result="Read 42 lines">src/date.js</span>
-            <span data-ty="thinking"></span>
-            <span data-ty="tool" data-ty-name="Edit" data-ty-result="Parse date-only strings as UTC">src/date.js</span>
-            <span data-ty="input">npm test</span>
-            <span data-ty="progress"></span>
-            <span data-ty>12 passed</span>
-            <span data-ty="response">Fixed. Date-only strings are now parsed as UTC, so the test no longer depends on the machine's time zone.
+        <div id="session" data-aty-session data-aty-title="my-agent">
+            <span data-aty="prompt">the date parser test is failing, can you fix it?</span>
+            <span data-aty="thinking">The failure mentions a time zone. Run the test first.</span>
+            <span data-aty="tool" data-aty-name="Bash" data-aty-status="error"
+                data-aty-result="✗ parses date-only strings&#10;  expected 2026-01-01, got 2025-12-31">npm test -- date</span>
+            <span data-aty="tool" data-aty-name="Read" data-aty-result="Read 42 lines">src/date.js</span>
+            <span data-aty="thinking"></span>
+            <span data-aty="tool" data-aty-name="Edit" data-aty-result="Parse date-only strings as UTC">src/date.js</span>
+            <span data-aty="input">npm test</span>
+            <span data-aty="progress"></span>
+            <span data-aty>12 passed</span>
+            <span data-aty="response">Fixed. Date-only strings are now parsed as UTC, so the test no longer depends on the machine's time zone.
 
 All 12 tests pass.</span>
         </div>
 
         <!-- the same widget with a custom background and no title -->
-        <div id="themed" data-atermynal>
-            <span data-ty="prompt" data-ty-prompt="you:">what changed?</span>
-            <span data-ty="tool" data-ty-name="Bash" data-ty-result="src/date.js | 2 +-">git diff --stat</span>
-            <span data-ty="response">One line in src/date.js: date-only strings are parsed as UTC.</span>
+        <div id="themed" data-aty-session>
+            <span data-aty="prompt" data-aty-prompt="you:">what changed?</span>
+            <span data-aty="tool" data-aty-name="Bash" data-aty-result="src/date.js | 2 +-">git diff --stat</span>
+            <span data-aty="response">One line in src/date.js: date-only strings are parsed as UTC.</span>
         </div>
 
-        <!-- include and initialise atermynal.js -->
-        <script src="atermynal.js" data-atermynal-container="#session|#themed"></script>
+        <!-- include and initialise agentermynal.js -->
+        <script src="agentermynal.js" data-aty-sessions="#session|#themed"></script>
     </body>
 </html>

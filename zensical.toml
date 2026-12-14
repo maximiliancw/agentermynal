@@ -1,8 +1,8 @@
 [project]
-site_name = "atermynal"
+site_name = "agentermynal"
 site_description = "Animated agent TUI sessions in the browser."
-site_url = "https://maximiliancw.github.io/atermynal/"
-repo_url = "https://github.com/maximiliancw/atermynal"
+site_url = "https://maximiliancw.github.io/agentermynal/"
+repo_url = "https://github.com/maximiliancw/agentermynal"
 nav = [
   { "Home" = "index.md" },
   { "Install" = "install.md" },

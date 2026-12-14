@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the public documentation site for atermynal: what it documents, the live demo it hosts, and when it is published.
+Defines the public documentation site for agentermynal: what it documents, the live demo it hosts, and when it is published.
 
 ## Requirements
 
@@ -15,10 +15,10 @@ The docs site SHALL document installation (npm and direct download), usage with 
 
 #### Scenario: Credit on the site
 - **WHEN** a reader opens the docs site's home or about page
-- **THEN** it says atermynal was originally based on termynal.js by Ines Montani, with a link
+- **THEN** it says agentermynal was originally based on termynal.js by Ines Montani, with a link
 
 ### Requirement: Live demo
-The docs site SHALL include a working demo that animates sessions using the `atermynal.js` and `atermynal.css` from the same commit the site was built from. The demo SHALL use synthetic session data only.
+The docs site SHALL include a working demo that animates sessions using the `agentermynal.js` and `agentermynal.css` from the same commit the site was built from. The demo SHALL use synthetic session data only.
 
 #### Scenario: Demo animates in the browser
 - **WHEN** a reader opens the demo page in a supported browser
@@ -26,7 +26,7 @@ The docs site SHALL include a working demo that animates sessions using the `ate
 
 #### Scenario: Demo matches the source
 - **WHEN** the site is built from a commit
-- **THEN** the demo loads that commit's `atermynal.js` and `atermynal.css`, not a separately maintained copy
+- **THEN** the demo loads that commit's `agentermynal.js` and `agentermynal.css`, not a separately maintained copy
 
 ### Requirement: Publication
 The docs site SHALL be published to GitHub Pages on every push to `main`. A failed build SHALL leave the previously published site in place.

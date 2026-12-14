@@ -1,4 +1,4 @@
-// Gives atermynal.js the browser globals it needs under `node --test`.
+// Gives agentermynal.js the browser globals it needs under `node --test`.
 const { Window } = require('happy-dom');
 
 const window = new Window();

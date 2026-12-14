@@ -1,27 +1,27 @@
 /**
- * atermynal.css
+ * agentermynal.css
  * Based on termynal.js by Ines Montani.
  *
- * Theme a widget by overriding the --atermynal-* properties on its container.
+ * Theme a widget by overriding the --aty-* properties on its container.
  *
  * @license MIT
  */
 
-[data-atermynal] {
-    --atermynal-bg: #1f2329;
-    --atermynal-fg: #e6e6e6;
-    --atermynal-dim: #8b929c;
-    --atermynal-accent: #d78a5f;
-    --atermynal-ok: #6cc070;
-    --atermynal-error: #e5636f;
-    --atermynal-font: 'Fira Mono', Consolas, Menlo, Monaco, 'Courier New', Courier, monospace;
+[data-aty-session]:not([data-aty]) {
+    --aty-bg: #1f2329;
+    --aty-fg: #e6e6e6;
+    --aty-dim: #8b929c;
+    --aty-accent: #d78a5f;
+    --aty-ok: #6cc070;
+    --aty-error: #e5636f;
+    --aty-font: 'Fira Mono', Consolas, Menlo, Monaco, 'Courier New', Courier, monospace;
 
     width: 750px;
     max-width: 100%;
-    background: var(--atermynal-bg);
-    color: var(--atermynal-fg);
+    background: var(--aty-bg);
+    color: var(--aty-fg);
     font-size: 16px;
-    font-family: var(--atermynal-font);
+    font-family: var(--aty-font);
     border-radius: 6px;
     padding: 60px 36px 30px;
     position: relative;
@@ -29,7 +29,7 @@
 }
 
 /* Window buttons, drawn in one pseudo element. */
-[data-atermynal]::before {
+[data-aty-session]:not([data-aty])::before {
     content: '';
     position: absolute;
     top: 15px;
@@ -41,59 +41,59 @@
     box-shadow: 22px 0 0 #f4c025, 44px 0 0 #3ec930;
 }
 
-[data-atermynal]::after {
-    content: attr(data-ty-title);
+[data-aty-session]:not([data-aty])::after {
+    content: attr(data-aty-title);
     position: absolute;
-    color: var(--atermynal-dim);
+    color: var(--aty-dim);
     top: 10px;
     left: 0;
     width: 100%;
     text-align: center;
 }
 
-[data-ty] {
+[data-aty] {
     display: block;
     line-height: 1.7;
     white-space: pre-wrap;
 }
 
-[data-ty]::before {
+[data-aty]::before {
     /* Set up defaults and ensure empty lines are displayed. */
     content: '';
     display: inline-block;
     vertical-align: top;
 }
 
-[data-ty="input"]::before,
-[data-ty-prompt]::before {
+[data-aty="input"]::before,
+[data-aty-prompt]::before {
     margin-right: 0.75em;
-    color: var(--atermynal-dim);
+    color: var(--aty-dim);
 }
 
-[data-ty="input"]::before {
+[data-aty="input"]::before {
     content: '$';
 }
 
-[data-ty][data-ty-prompt]::before {
-    content: attr(data-ty-prompt);
+[data-aty][data-aty-prompt]::before {
+    content: attr(data-aty-prompt);
 }
 
 /* Agent lines */
 
-[data-ty="prompt"] {
+[data-aty="prompt"] {
     margin-bottom: 0.5em;
 }
 
-[data-ty="prompt"]::before {
-    color: var(--atermynal-accent);
+[data-aty="prompt"]::before {
+    color: var(--aty-accent);
 }
 
-[data-ty="thinking"] {
-    color: var(--atermynal-dim);
+[data-aty="thinking"] {
+    color: var(--aty-dim);
     font-style: italic;
 }
 
-[data-ty="response"] {
+[data-aty="response"] {
     margin-top: 0.5em;
 }
 
@@ -101,29 +101,29 @@
     display: inline-block;
     width: 1em;
     margin-right: 0.75em;
-    color: var(--atermynal-accent);
+    color: var(--aty-accent);
     font-style: normal;
 }
 
 .aty-ok {
-    color: var(--atermynal-ok);
+    color: var(--aty-ok);
 }
 
 .aty-error {
-    color: var(--atermynal-error);
+    color: var(--aty-error);
 }
 
 /* Indented to line up with the label, past the 1em marker and its margin. */
 .aty-result {
     display: block;
     padding-left: 1.75em;
-    color: var(--atermynal-dim);
+    color: var(--aty-dim);
 }
 
-/* Cursor, on lines only: a container's own data-ty-cursor sets the default and
+/* Cursor, on lines only: a container's own data-aty-cursor sets the default and
    must not replace its title. The empty alt text keeps it out of the accessible text. */
-[data-ty][data-ty-cursor]::after {
-    content: attr(data-ty-cursor) / "";
+[data-aty][data-aty-cursor]::after {
+    content: attr(data-aty-cursor) / "";
     font-family: monospace;
     margin-left: 0.5em;
     animation: blink 1s infinite;

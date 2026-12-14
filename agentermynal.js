@@ -1,5 +1,5 @@
 /**
- * atermynal.js
+ * agentermynal.js
  * Animated agent TUI sessions (prompts, thinking, tool calls, responses) in
  * the browser, using async/await.
  * Based on termynal.js by Ines Montani.
@@ -11,7 +11,10 @@
 'use strict';
 
 /** Generate an agent session widget. */
-class Atermynal {
+/** Default data-attribute prefix; agentermynal.css assumes it. */
+const PREFIX = 'aty';
+
+class Agentermynal {
     /** Braille frames cycled by the thinking and tool spinners. */
     static SPINNER = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
 
@@ -19,7 +22,7 @@ class Atermynal {
      * Construct the widget's settings.
      * @param {(string|Node)=} container - Query selector or container element.
      * @param {Object=} options - Custom settings.
-     * @param {string} options.prefix - Prefix to use for data attributes; atermynal.css assumes `ty`.
+     * @param {string} options.prefix - Prefix to use for data attributes; agentermynal.css assumes `aty`.
      * @param {number} options.startDelay - Delay before animation, in ms.
      * @param {number} options.typeDelay - Delay between each typed character, in ms.
      * @param {number} options.lineDelay - Delay between each line, in ms.
@@ -33,10 +36,10 @@ class Atermynal {
      * @param {Object[]} options.lineData - Dynamically loaded line data objects.
      * @param {boolean} options.noInit - Don't initialise the animation.
      */
-    constructor(container = '#atermynal', options = {}) {
+    constructor(container = '#session', options = {}) {
         this.container = (typeof container === 'string') ? document.querySelector(container) : container;
         this.options = options;
-        this.pfx = `data-${options.prefix || 'ty'}`;
+        this.pfx = `data-${options.prefix || PREFIX}`;
         this.startDelay = this._opt('startDelay', 600);
         this.typeDelay = this._opt('typeDelay', 90);
         this.lineDelay = this._opt('lineDelay', 1500);
@@ -56,11 +59,13 @@ class Atermynal {
      * @returns {Promise} - Resolves when the animation is complete.
      */
     init() {
+        // Set the marker first so the widget CSS applies before the container is measured.
+        this.container.setAttribute(`${this.pfx}-session`, '');
         // Appends dynamically loaded lines to existing line elements.
         this.lines = [...this.container.querySelectorAll(`[${this.pfx}]`)].concat(this.lineData);
 
         /**
-         * Calculates width and height of Atermynal container.
+         * Calculates width and height of Agentermynal container.
          * If container is empty and lines are dynamically loaded, defaults to browser `auto` or CSS.
          */
         const containerStyle = getComputedStyle(this.container);
@@ -69,7 +74,6 @@ class Atermynal {
         this.container.style.minHeight = containerStyle.height !== '0px' ?
             containerStyle.height : undefined;
 
-        this.container.setAttribute('data-atermynal', '');
         this.container.innerHTML = '';
         return this.start();
     }
@@ -202,15 +206,15 @@ class Atermynal {
      * @returns {Element[]} - The marker and label elements.
      */
     async _spin(line, label) {
-        const marker = this._part('marker', Atermynal.SPINNER[0]);
+        const marker = this._part('marker', Agentermynal.SPINNER[0]);
         marker.setAttribute('aria-hidden', 'true');
         const labelEl = this._part('label', label);
         this._mount(line).append(marker, labelEl);
 
         let frame = 0;
         const timer = setInterval(() => {
-            frame = (frame + 1) % Atermynal.SPINNER.length;
-            marker.textContent = Atermynal.SPINNER[frame];
+            frame = (frame + 1) % Agentermynal.SPINNER.length;
+            marker.textContent = Agentermynal.SPINNER[frame];
         }, 80);
         try {
             await this._wait(this._lineOpt(line, 'duration'));
@@ -296,9 +300,13 @@ class Atermynal {
 }
 
 /**
-* HTML API: If current script has container(s) specified, initialise Atermynal.
+* HTML API: If current script has container(s) specified, initialise Agentermynal.
 */
-globalThis.document?.currentScript?.getAttribute('data-atermynal-container')
-    ?.split('|').forEach(container => new Atermynal(container));
+globalThis.document?.currentScript?.getAttribute(`data-${PREFIX}-sessions`)
+    ?.split('|').forEach(selector => {
+        const container = document.querySelector(selector);
+        if (container) new Agentermynal(container);
+        else console.warn(`agentermynal: no element matches ${selector}`);
+    });
 
-if (typeof module !== 'undefined') module.exports = Atermynal;
+if (typeof module !== 'undefined') module.exports = Agentermynal;

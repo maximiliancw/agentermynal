@@ -1,21 +1,21 @@
 # Theming
 
-Colours and the font are CSS custom properties on the container. Override them for all widgets or for one:
+Colours and the font are CSS custom properties on the session element. Override them for all widgets or for one:
 
 ```css
 #session {
-    --atermynal-bg: #2b2140;
+    --aty-bg: #2b2140;
 }
 ```
 
 | Property | Used for |
 | --- | --- |
-| `--atermynal-bg` | Window background. |
-| `--atermynal-fg` | Text. |
-| `--atermynal-dim` | Title, `$` marker, thinking text, tool results. |
-| `--atermynal-accent` | Prompt marker, spinners. |
-| `--atermynal-ok` | `✓` marker. |
-| `--atermynal-error` | `✗` marker. |
-| `--atermynal-font` | Font family. |
+| `--aty-bg` | Window background. |
+| `--aty-fg` | Text. |
+| `--aty-dim` | Title, `$` marker, thinking text, tool results. |
+| `--aty-accent` | Prompt marker, spinners. |
+| `--aty-ok` | `✓` marker. |
+| `--aty-error` | `✗` marker. |
+| `--aty-font` | Font family. |
 
-For anything else, add your own rules, for example `[data-ty-prompt=">>>"]::before { color: red; }`.
+For anything else, add your own rules, for example `[data-aty-prompt=">>>"]::before { color: red; }`.
