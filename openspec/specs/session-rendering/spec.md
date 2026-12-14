@@ -22,6 +22,11 @@ The widget SHALL start from a script attribute naming one or more session elemen
 - **WHEN** the widget is constructed with `noInit: true`
 - **THEN** the session element is left unchanged until initialisation is called
 
+#### Scenario: Unmatched selector
+- **WHEN** the constructor is given a selector that matches no element
+- **THEN** it throws an error that names the selector
+- **AND** a script attribute logs that error as a warning and still starts its other sessions
+
 ### Requirement: Prompt lines
 A `prompt` line SHALL be typed out one character at a time behind a prompt marker, with a cursor shown while typing. The marker defaults to `>` and can be overridden per line with `prompt`.
 

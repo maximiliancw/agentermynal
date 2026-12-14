@@ -29,7 +29,7 @@ The window title comes from the session element's `data-aterm-title` attribute. 
 
 ## From JavaScript
 
-The constructor takes a selector or element and an optional [settings](settings.md) object. `init()` returns a promise that resolves when the animation has finished.
+The constructor takes a selector or element and an optional [settings](settings.md) object. It throws an error naming the selector when nothing matches (the script attribute logs a warning for that selector instead and starts the others). `init()` returns a promise that resolves when the animation has finished.
 
 ```javascript
 const widget = new Agentermynal('#session', { startDelay: 0, noInit: true });

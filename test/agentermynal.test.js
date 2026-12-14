@@ -273,3 +273,7 @@ test('Tool status is announced', async () => {
     }
     assert.equal(thinking.getAttribute('aria-hidden'), 'true');
 });
+
+test('Unmatched selector names the selector', () => {
+    assert.throws(() => new Agentermynal('#nope'), /no element matches #nope/);
+});

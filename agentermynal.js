@@ -37,6 +37,7 @@ class Agentermynal {
      */
     constructor(container = '#session', options = {}) {
         this.container = (typeof container === 'string') ? document.querySelector(container) : container;
+        if (!this.container) throw new Error(`agentermynal: no element matches ${container}`);
         this.options = options;
         this.startDelay = this._opt('startDelay', 600);
         this.typeDelay = this._opt('typeDelay', 90);
@@ -302,9 +303,7 @@ class Agentermynal {
 */
 globalThis.document?.currentScript?.getAttribute(`${ATTR}-sessions`)
     ?.split('|').forEach(selector => {
-        const container = document.querySelector(selector);
-        if (container) new Agentermynal(container);
-        else console.warn(`agentermynal: no element matches ${selector}`);
+        try { new Agentermynal(selector); } catch (e) { console.warn(e.message); }
     });
 
 if (typeof module !== 'undefined') module.exports = Agentermynal;
