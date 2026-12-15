@@ -76,7 +76,7 @@ class Agentermynal {
         this.container.style.minHeight = containerStyle.height !== '0px' ?
             containerStyle.height : undefined;
 
-        this.container.innerHTML = '';
+        this.container.replaceChildren();
         return this.start();
     }
 
