@@ -24,7 +24,10 @@ test('docs demo symlinks resolve and include the shipped files', () => {
     const names = fs.readdirSync(dir);
     for (const name of ['agentermynal.css', 'agentermynal.js']) assert.ok(names.includes(name), `docs/demo/${name} is missing`);
     // existsSync follows symlinks, so a dangling one is false.
-    for (const name of names) assert.ok(fs.existsSync(path.join(dir, name)), `docs/demo/${name} is a dangling symlink`);
+    for (const name of names) {
+        assert.ok(fs.lstatSync(path.join(dir, name)).isSymbolicLink(), `docs/demo/${name} is not a symlink`);
+        assert.ok(fs.existsSync(path.join(dir, name)), `docs/demo/${name} is a dangling symlink`);
+    }
 });
 
 test('attribution is kept', () => {
