@@ -20,11 +20,14 @@
     </head>
     <body>
         <!-- an empty session element, filled from lineData -->
-        <div id="session" data-aterm-title="my-agent"></div>
+        <div id="session" data-example-raw="session" data-aterm-title="my-agent"></div>
+
+        <!-- Read/Raw tabs for this page; must load before agentermynal.js -->
+        <script src="example-tabs.js"></script>
 
         <!-- include agentermynal.js and pass the session as data -->
-        <script src="agentermynal.js"></script>
-        <script>
+        <script src="agentermynal.js" data-example-raw="session"></script>
+        <script data-example-raw="session">
             new Agentermynal('#session', {
                 lineData: [
                     { type: 'prompt', value: 'the date parser test is failing, can you fix it?' },
