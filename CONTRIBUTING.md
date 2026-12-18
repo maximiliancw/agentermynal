@@ -9,7 +9,7 @@ Issues and pull requests are welcome on [GitHub](https://github.com/maximiliancw
 - `agentermynal.js`, `agentermynal.css`: the whole library. Plain browser JS, zero runtime dependencies, no build step.
 - `test/`: `node --test` suites on happy-dom (`setup.js` wires the DOM).
 - `docs/`: Zensical site, deployed to GitHub Pages from `main`. `docs/demo/*` are symlinks to the root files and examples; keep them symlinks (a test checks this).
-- `example.html`, `example-linedata.html`: manual visual check, since happy-dom computes no CSS.
+- `example.html`, `example-linedata.html`: manual visual check, since happy-dom computes no CSS. `example-tabs.js` adds their Read/Raw tabs (examples only, not shipped).
 - `openspec/`: specs (`session-rendering`, `package-distribution`, `docs-site`) and changes.
 
 ## Commands
